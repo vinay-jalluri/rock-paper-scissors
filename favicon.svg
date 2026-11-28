@@ -1,25 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Rock Paper Scissors">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#101b35"/>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17264a"/>
       <stop offset="1" stop-color="#080d1b"/>
     </linearGradient>
-    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#38d9ff"/>
-      <stop offset=".52" stop-color="#6475ff"/>
-      <stop offset="1" stop-color="#bd5cff"/>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#36dcff"/>
+      <stop offset=".52" stop-color="#6878ff"/>
+      <stop offset="1" stop-color="#c25bff"/>
     </linearGradient>
-    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2.2" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" stroke="#344b83" stroke-width="1.5"/>
-  <rect x="5" y="5" width="54" height="54" rx="12" fill="none" stroke="url(#glow)" stroke-width="1.5" opacity=".85"/>
-  <path d="M11 23h42" stroke="url(#glow)" stroke-width="1.5" opacity=".7"/>
-  <g fill="#f2f7ff" font-family="system-ui,'Segoe UI Emoji',sans-serif" font-size="17" text-anchor="middle" filter="url(#softGlow)">
-    <text x="19" y="20">✊</text><text x="32" y="20">✋</text><text x="45" y="20">✌</text>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#background)"/>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="url(#accent)" stroke-width="2"/>
+  <path d="M11 25h42" stroke="url(#accent)" stroke-width="1.5" opacity=".8"/>
+  <g fill="#f5f8ff" font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif" font-size="16" text-anchor="middle">
+    <text x="19" y="21">✊</text>
+    <text x="32" y="21">✋</text>
+    <text x="45" y="21">✌️</text>
   </g>
-  <text x="32" y="47" fill="#f7fbff" font-family="system-ui,Arial,sans-serif" font-size="20" font-weight="900" letter-spacing="1" text-anchor="middle" paint-order="stroke" stroke="#536eff" stroke-width="1.2">RPS</text>
-  <path d="M16 52h32" stroke="url(#glow)" stroke-width="2" stroke-linecap="round" filter="url(#softGlow)"/>
+  <text x="32" y="47" fill="#fff" font-family="system-ui,Arial,sans-serif" font-size="20" font-weight="900" letter-spacing="1" text-anchor="middle" stroke="#3447a5" stroke-width="1" paint-order="stroke">RPS</text>
+  <path d="M17 53h30" stroke="url(#accent)" stroke-width="2" stroke-linecap="round"/>
 </svg>
