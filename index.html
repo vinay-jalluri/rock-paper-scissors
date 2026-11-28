@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>Rock Paper Scissors — Play Fair</title>
+<link rel="icon" type="image/svg+xml" href="/rock-paper-scissors/favicon.svg">
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--panel2:#1a2940;--text:#f4f7fb;--muted:#9fb0c7;--accent:#7cdbb5;--line:#2b3c55;--gold:#ffd166}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#1b3150 0,#0b1220 58%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);display:grid;place-items:center;padding:24px 14px}
@@ -28,7 +29,7 @@ button{border:0;border-radius:13px;padding:13px 18px;font:inherit;font-weight:80
     <h1>✊ Rock Paper Scissors ✌️</h1>
     <p>Machine locks its move first. You choose next. Then reveal!</p>
   </header>
-
+ 
   <section class="card" id="setup">
     <h2>Set your match</h2>
     <div class="setup-row">
@@ -45,7 +46,7 @@ button{border:0;border-radius:13px;padding:13px 18px;font:inherit;font-weight:80
       <button class="primary" id="start">Start match</button>
     </div>
   </section>
-
+ 
   <section class="card hidden" id="game">
     <div class="score">
       <div class="scorebox"><div class="name">YOU</div><div class="num" id="youScore">0</div></div>
@@ -86,7 +87,7 @@ button{border:0;border-radius:13px;padding:13px 18px;font:inherit;font-weight:80
   const names = {rock:"Rock",paper:"Paper",scissors:"Scissors"};
   const $ = id => document.getElementById(id);
   let target=5, you=0, machine=0, lockedMove=null, selectedMove=null, roundDone=false, matchOver=false;
-
+ 
   function randomMove(){
     // Uniformly choose one of the three moves using the browser's cryptographic RNG.
     const n = new Uint32Array(1);
