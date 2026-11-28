@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Rock Paper Scissors — Play Fair</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--panel2:#1a2940;--text:#f4f7fb;--muted:#9fb0c7;--accent:#7cdbb5;--line:#2b3c55;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#1b3150 0,#0b1220 58%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);display:flex;justify-content:center;padding:24px 14px}
+main{width:min(100%,720px)}.top{text-align:center;margin:8px 0 22px}.eyebrow{color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.top h1{font-size:clamp(2rem,7vw,3.2rem);margin:8px 0}.top p{margin:0;color:var(--muted)}
+.card{background:rgba(18,30,48,.94);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,4vw,26px);box-shadow:0 18px 55px #0005;margin-bottom:16px}
+h2{font-size:1.05rem;margin:0 0 14px}.setup-row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.field{flex:1;min-width:170px}label{display:block;color:var(--muted);font-size:.88rem;margin-bottom:7px}select{width:100%;padding:13px 14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font:inherit}
+button{border:0;border-radius:13px;padding:13px 18px;font:inherit;font-weight:800;cursor:pointer;transition:transform .12s,filter .12s}button:active{transform:scale(.98)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--accent);color:#092016}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.setup-row button{white-space:nowrap}
+.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}.scorebox{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:15px 8px}.scorebox .num{font-size:clamp(2rem,9vw,3rem);font-weight:900;line-height:1.15}.scorebox .name{color:var(--muted);font-size:.9rem}.versus{color:var(--muted);font-weight:900}
+.status{display:flex;align-items:center;justify-content:center;gap:9px;color:var(--accent);font-weight:800;margin:20px 0 15px;text-align:center}.dot{width:9px;height:9px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 5px #7cdbb51c}
+.hands{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hand{background:var(--panel2);border:1px solid var(--line);border-radius:18px;text-align:center;padding:16px 8px;min-width:0}.hand .label{font-size:.84rem;color:var(--muted)}.emoji{font-size:clamp(2.7rem,12vw,4.4rem);height:78px;display:grid;place-items:center}.hand .move{font-weight:800;min-height:24px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.choice{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:16px 8px}.choice .e{display:block;font-size:2rem;margin-bottom:5px}.choice.selected{outline:2px solid var(--accent);background:#203d42}.actions{display:flex;gap:10px;margin-top:14px}.actions button{flex:1}
+.result{margin-top:16px;padding:16px;border-radius:16px;text-align:center;background:#0d1928;border:1px solid var(--line);display:none}.result.show{display:block}.result strong{display:block;font-size:1.35rem;margin-bottom:4px}.result p{margin:0;color:var(--muted)}
+.note{color:var(--muted);font-size:.84rem;line-height:1.5;margin:14px 2px 0}.hidden{display:none!important}.winner{color:var(--gold)}
+@media(max-width:420px){body{padding:16px 10px}.card{border-radius:19px}.setup-row{align-items:stretch}.setup-row button{width:100%}.choices{gap:7px}.choice{padding:13px 4px}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="eyebrow">LOCK · CHOOSE · REVEAL</div>
+    <h1>✊ Rock Paper Scissors ✌️</h1>
+    <p>Machine locks its move first. You choose next. Then reveal!</p>
+  </header>
+
+  <section class="card" id="setup">
+    <h2>Set your match</h2>
+    <div class="setup-row">
+      <div class="field">
+        <label for="target">Points to win</label>
+        <select id="target">
+          <option value="3">First to 3 points</option>
+          <option value="5" selected>First to 5 points</option>
+          <option value="10">First to 10 points</option>
+          <option value="15">First to 15 points</option>
+          <option value="20">First to 20 points</option>
+        </select>
+      </div>
+      <button class="primary" id="start">Start match</button>
+    </div>
+  </section>
+
+  <section class="card hidden" id="game">
+    <div class="score">
+      <div class="scorebox"><div class="name">YOU</div><div class="num" id="youScore">0</div></div>
+      <div class="versus">VS</div>
+      <div class="scorebox"><div class="name">MACHINE</div><div class="num" id="machineScore">0</div></div>
+    </div>
+    <div class="status" id="status"><span class="dot"></span><span>Machine move is locked</span></div>
+    <div class="hands">
+      <div class="hand">
+        <div class="label">MACHINE</div>
+        <div class="emoji" id="machineEmoji">🔒</div>
+        <div class="move" id="machineMove">Locked</div>
+      </div>
+      <div class="hand">
+        <div class="label">YOU</div>
+        <div class="emoji" id="youEmoji">❔</div>
+        <div class="move" id="youMove">Choose below</div>
+      </div>
+    </div>
+    <h2 style="margin-top:20px">Choose your move</h2>
+    <div class="choices" id="choices">
+      <button class="choice" data-move="rock"><span class="e">✊</span>Rock</button>
+      <button class="choice" data-move="paper"><span class="e">✋</span>Paper</button>
+      <button class="choice" data-move="scissors"><span class="e">✌️</span>Scissors</button>
+    </div>
+    <div class="actions">
+      <button class="primary" id="reveal" disabled>Reveal &amp; play</button>
+      <button class="secondary" id="newMatch">New match</button>
+    </div>
+    <div class="result" id="result"><strong></strong><p></p></div>
+    <p class="note" id="roundNote">A random machine move is generated and held for this round before you choose. Ties do not add points.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const icons = {rock:"✊",paper:"✋",scissors:"✌️"};
+  const beats = {rock:"scissors",paper:"rock",scissors:"paper"};
+  const names = {rock:"Rock",paper:"Paper",scissors:"Scissors"};
+  const $ = id => document.getElementById(id);
+  let target=5, you=0, machine=0, lockedMove=null, selectedMove=null, roundDone=false, matchOver=false;
+
+  function randomMove(){
+    // Uniformly choose one of the three moves using the browser's cryptographic RNG.
+    const n = new Uint32Array(1);
+    const limit = Math.floor(0x100000000 / 3) * 3;
+    let x;
+    do { crypto.getRandomValues(n); x=n[0]; } while(x>=limit);
+    return ["rock","paper","scissors"][x%3];
+  }
+  function lockRound(){
+    lockedMove=randomMove();
+    selectedMove=null;
+    roundDone=false;
+    $("machineEmoji").textContent="🔒";
+    $("machineMove").textContent="Move locked";
+    $("youEmoji").textContent="❔";
+    $("youMove").textContent="Choose below";
+    $("status").innerHTML='<span class="dot"></span><span>Machine move is locked — your turn!</span>';
+    $("reveal").disabled=true;
+    $("result").classList.remove("show");
+    document.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));
+    $("roundNote").textContent="Machine move is already locked for this round. Choose yours, then reveal both moves.";
+  }
+  function updateScore(){
+    $("youScore").textContent=you;
+    $("machineScore").textContent=machine;
+  }
+  $("start").addEventListener("click",()=>{
+    target=Number($("target").value); you=0; machine=0; matchOver=false;
+    $("setup").classList.add("hidden"); $("game").classList.remove("hidden");
+    updateScore(); lockRound();
+  });
+  $("choices").addEventListener("click",e=>{
+    const b=e.target.closest("button[data-move]");
+    if(!b || roundDone || matchOver) return;
+    selectedMove=b.dataset.move;
+    document.querySelectorAll(".choice").forEach(x=>x.classList.toggle("selected",x===b));
+    $("youEmoji").textContent=icons[selectedMove];
+    $("youMove").textContent=names[selectedMove];
+    $("reveal").disabled=false;
+  });
+  $("reveal").addEventListener("click",()=>{
+    if(!selectedMove || roundDone || matchOver) return;
+    roundDone=true;
+    $("machineEmoji").textContent=icons[lockedMove];
+    $("machineMove").textContent=names[lockedMove];
+    let title, detail;
+    if(selectedMove===lockedMove){title="It's a draw!";detail="No points this round. Play again.";}
+    else if(beats[selectedMove]===lockedMove){you++;title="You win this round! 🎉";detail=names[selectedMove]+" beats "+names[lockedMove]+".";}
+    else{machine++;title="Machine wins this round";detail=names[lockedMove]+" beats "+names[selectedMove]+".";}
+    updateScore();
+    const box=$("result");box.querySelector("strong").textContent=title;box.querySelector("p").textContent=detail;box.classList.add("show");
+    if(you>=target || machine>=target){
+      matchOver=true;
+      const champ=you>=target?"You win the match! 🏆":"Machine wins the match!";
+      $("status").innerHTML='<span class="dot"></span><span class="'+(you>=target?"winner":"")+'">'+champ+'</span>';
+      $("roundNote").textContent="Final score: You "+you+" — Machine "+machine+". Start a new match to play again.";
+      $("reveal").disabled=true;
+      $("choices").querySelectorAll("button").forEach(b=>b.disabled=true);
+      box.querySelector("strong").textContent=champ;
+    }else{
+      $("status").innerHTML='<span class="dot"></span><span>Round complete</span>';
+      $("roundNote").textContent="Score: You "+you+" — Machine "+machine+". Ready for the next round?";
+      $("reveal").textContent="Next round";
+      $("reveal").onclick=null;
+      $("reveal").addEventListener("click",nextRound,{once:true});
+      $("reveal").disabled=false;
+    }
+  });
+  function nextRound(){
+    $("reveal").textContent="Reveal &amp; play";
+    $("choices").querySelectorAll("button").forEach(b=>b.disabled=false);
+    lockRound();
+  }
+  $("newMatch").addEventListener("click",()=>{
+    $("game").classList.add("hidden");$("setup").classList.remove("hidden");
+    $("reveal").textContent="Reveal &amp; play";
+    $("choices").querySelectorAll("button").forEach(b=>b.disabled=false);
+  });
+})();
+</script>
+</body>
+</html>
